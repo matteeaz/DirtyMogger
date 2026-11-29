@@ -154,10 +154,10 @@ public:
         const double modHpG   = std::min(smoothHpG * modFactor, 12.0);
         const double modLpG   = std::min(smoothLpG * modFactor, 12.0);
 
-        // 1. Stufe: Mogg Highpass
+        // 1. Stufe: Highpass
         double hpOut = processMoggStage(scaledIn, modHpG, hpRes, smoothHpAlpha, hpSatMode, hpState, hpState2, true);
 
-        // 2. Stufe: Mogg Lowpass
+        // 2. Stufe: Lowpass
         double lpOut = processMoggStage(hpOut, modLpG, lpRes, smoothLpAlpha, lpSatMode, lpState, lpState2, false);
 
         return static_cast<float>(lpOut * smoothOutGain);
@@ -277,10 +277,10 @@ private:
                 return std::sin(phase) * invAlpha;
             }
             case SatMode::Grit: {
-                constexpr double c = 0.82;
-                constexpr double k = 1.15;
+                constexpr double c = 0.48;
+                constexpr double k = 1.65;
                 constexpr double ck = c * k;
-                constexpr double norm = 1.0 / (1.0 - c);
+                constexpr double norm = 1.0 / (1.0 - ck);
                 const double t1 = fastTanh(u);
                 const double t2 = fastTanh(k * u);
                 outDer = norm * ((1.0 - t1 * t1) - ck * (1.0 - t2 * t2));
